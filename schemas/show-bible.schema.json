@@ -1,40 +1,25 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Archive-09 Mystery Show Bible Manifest",
+  "title": "Archive-09 Minimalist Mascot Show Bible Manifest",
   "universe_id": "ARCHIVE_09_MYSTERY",
-  "bible_version": "1.0.0",
+  "bible_version": "2.0.0",
   "style_lock": {
-    "style_id": "STYLE_NOIR_2D_V1",
-    "name": "2D Graphic Novel / Dark Noir Comic",
+    "style_id": "STYLE_MINIMAL_MASCOT_V1",
+    "name": "Minimalist 2D Stick-Figure Mascot over Real Stock Footage",
+    "cost_profile": "Zero ongoing AI image cost for characters; static transparent PNG sprites layered over free real-world stock photos/videos (Pexels, Pixabay, Wikimedia)",
     "palette": {
-      "obsidian_black": "#0B0D12",
-      "slate_shadow": "#161B26",
-      "sprite_matte_bg": "#1E2430",
-      "archival_parchment": "#E8DFC8",
-      "tungsten_amber_rim": "#E59A3C",
-      "crimson_accent": "#C92A2A"
+      "marker_outline": "#0B0D12",
+      "head_fill": "#FFFFFF",
+      "khang_torso": "#2B4C7E",
+      "linh_torso": "#B83232",
+      "archivist_torso": "#3E4E3A",
+      "highlight_yellow": "#FFE600",
+      "accent_red": "#D93838"
     },
-    "prompt_wrapper": {
-      "prefix": "2D graphic novel dark noir comic book illustration, bold hand-inked black outlines, heavy Mike Mignola inspired cel-shaded chiaroscuro shadows, restricted nocturnal palette (#0B0D12 obsidian black, #161B26 slate shadow, #E8DFC8 archival parchment, #E59A3C warm tungsten amber rim lighting, #C92A2A subtle crimson accents),",
-      "suffix": ", subtle archival paper grain, moody forensic mystery atmosphere, crisp graphic silhouettes, high visual contrast",
-      "negative": "3D render, CGI, photorealistic, photo, anime sparkle, pastel neon, watercolor wash, soft blur, deformed hands, extra fingers, watermark, signature, garbled text, gibberish letters"
-    },
-    "cloud_api_targets": [
-      {
-        "tier": "free",
-        "provider": "Cloudflare Workers AI",
-        "model": "@cf/black-forest-labs/flux-1-schnell"
-      },
-      {
-        "tier": "free",
-        "provider": "Google AI Studio",
-        "model": "imagen-3-fast"
-      },
-      {
-        "tier": "low_cost",
-        "provider": "Fal.ai",
-        "model": "fal-ai/flux/schnell"
-      }
+    "broll_sources_priority": [
+      "1_free_stock_video_pexels_pixabay",
+      "2_public_domain_archival_photos_wikimedia",
+      "3_optional_free_tier_cloud_ai_only_when_stock_unavailable"
     ]
   },
   "localization_profiles": {
@@ -61,20 +46,17 @@
         "en-US": "Marcus Vance"
       },
       "role": "Lead Investigator",
-      "archetype": "Calm analytical narrator who opens and frames each case file",
-      "immutable_tokens": "East Asian male investigator late 20s, sharp calm eyes, neat short dark hair slightly tousled, thin dark wire-rim glasses, dark charcoal trench coat over matte black turtleneck collar, subtle brass lapel pin",
-      "wardrobe_lock": "Dark charcoal trench coat, matte black turtleneck, brass lapel pin, thin wire-rim glasses",
-      "reference_sheet": "assets/reference-sheets/char_01_khang_sheet.png",
+      "archetype": "Calm, relatable stick-mascot host guiding viewers through bizarre mysteries",
+      "immutable_tokens": "Minimalist 2D stick-figure mascot, round white head, bold black marker outline, messy dark charcoal hair tuft, simple black rectangular glasses, flat slate-blue torso, thin black stick arms",
+      "reference_sheet": "assets/reference-sheets/cast_minimal_mascot_sheet.png",
       "sprite_dir": "assets/sprites/char_01_khang",
       "sprites": [
         "char_01_khang_neutral_left.png",
-        "char_01_khang_analytical_left.png",
+        "char_01_khang_thinking_left.png",
         "char_01_khang_shocked_left.png",
-        "char_01_khang_skeptical_left.png",
-        "char_01_khang_warning_left.png",
-        "char_01_khang_smirk_left.png",
-        "char_01_khang_whisper_left.png",
-        "char_01_khang_pointing_left.png"
+        "char_01_khang_excited_left.png",
+        "char_01_khang_scared_left.png",
+        "char_01_khang_smirk_left.png"
       ],
       "voice_lock": {
         "vi-VN": {
@@ -99,21 +81,17 @@
         "vi-VN": "Linh Chi",
         "en-US": "Elena Lin"
       },
-      "role": "Forensic Field Analyst",
-      "archetype": "Rapid-fire skeptic who spots timeline flaws and forensic contradictions",
-      "immutable_tokens": "East Asian female forensic researcher mid-20s, sharp observant eyes, dark shoulder-length bob haircut tucked behind one ear, deep crimson-burgundy structured blazer over archival cream shirt with sleeves rolled to forearms, lanyard badge",
-      "wardrobe_lock": "Deep crimson-burgundy blazer, archival cream rolled-sleeve shirt, dark lanyard badge",
-      "reference_sheet": "assets/reference-sheets/char_02_linh_sheet.png",
+      "role": "Forensic Fact-Checker",
+      "archetype": "Fast-talking skeptic who interrupts with weird facts and timeline contradictions",
+      "immutable_tokens": "Minimalist 2D stick-figure mascot, round white head, bold black marker outline, simple black bob hair with bangs, flat crimson-red torso, thin black stick arms",
+      "reference_sheet": "assets/reference-sheets/cast_minimal_mascot_sheet.png",
       "sprite_dir": "assets/sprites/char_02_linh",
       "sprites": [
         "char_02_linh_neutral_left.png",
-        "char_02_linh_analytical_left.png",
+        "char_02_linh_curious_left.png",
         "char_02_linh_shocked_left.png",
         "char_02_linh_skeptical_left.png",
-        "char_02_linh_warning_left.png",
-        "char_02_linh_smirk_left.png",
-        "char_02_linh_whisper_left.png",
-        "char_02_linh_pointing_left.png"
+        "char_02_linh_warning_left.png"
       ],
       "voice_lock": {
         "vi-VN": {
@@ -138,17 +116,13 @@
         "vi-VN": "The Archivist",
         "en-US": "The Archivist"
       },
-      "role": "Shadowy Tape Keeper & Twist Narrator",
-      "archetype": "Cryptic elder insider delivering suppressed recordings and final act plot twists",
-      "immutable_tokens": "Weathered East Asian older man early 60s, silver-streaked hair, deep-set watchful eyes partially shadowed in noir chiaroscuro lighting, dark olive-charcoal knit cardigan over collared archival parchment shirt, vintage wristwatch",
-      "wardrobe_lock": "Dark olive-charcoal knit cardigan, collared parchment shirt, vintage wristwatch",
-      "reference_sheet": "assets/reference-sheets/char_03_archivist_sheet.png",
+      "role": "Cryptic Twist Narrator",
+      "archetype": "Mysterious elder mascot delivering hidden twists over vintage radio audio",
+      "immutable_tokens": "Minimalist 2D stick-figure mascot, round white head, bold black marker outline, simple silver-gray swept hair, small round glasses, flat dark olive-green sweater torso, thin black stick arms",
+      "reference_sheet": "assets/reference-sheets/cast_minimal_mascot_sheet.png",
       "sprite_dir": "assets/sprites/char_03_archivist",
       "sprites": [
         "char_03_archivist_neutral_left.png",
-        "char_03_archivist_analytical_left.png",
-        "char_03_archivist_shocked_left.png",
-        "char_03_archivist_skeptical_left.png",
         "char_03_archivist_warning_left.png",
         "char_03_archivist_smirk_left.png"
       ],
@@ -170,37 +144,20 @@
       }
     }
   ],
-  "anchor_backgrounds": [
-    {
-      "bg_id": "BG_01_ARCHIVE_DESK",
-      "file": "assets/sprites/backgrounds/bg_01_archive_desk.png",
-      "description": "Late-night concrete archive desk with warm tungsten banker lamp, stacked manila folders, rotary phone, and rain-streaked industrial window"
-    },
-    {
-      "bg_id": "BG_02_EVIDENCE_WALL",
-      "file": "assets/sprites/backgrounds/bg_02_evidence_wall.png",
-      "description": "Dark corkboard evidence wall pinned with faded monochrome photographs, crimson string connections, and yellowed map clippings"
-    },
-    {
-      "bg_id": "BG_03_TAPE_VAULT",
-      "file": "assets/sprites/backgrounds/bg_03_tape_vault.png",
-      "description": "Subterranean steel shelving vault illuminated by a single amber overhead bulb with spinning magnetic reel-to-reel audio decks"
-    }
-  ],
   "dual_format_specs": {
     "long_form_16x9": {
       "resolution": "1920x1080",
       "fps": 30,
       "duration_seconds": [360, 600],
-      "host_zone": "left_35_percent",
-      "evidence_zone": "right_65_percent",
+      "host_zone": "bottom_right_or_left_corner_overlay",
+      "evidence_zone": "fullscreen_real_stock_video_or_photo",
       "caption_margin_bottom_px": 72
     },
     "shorts_9x16": {
       "resolution": "1080x1920",
       "fps": 60,
       "duration_seconds": [45, 58],
-      "evidence_zone": "top_60_percent",
+      "evidence_zone": "fullscreen_vertical_stock_or_photo",
       "host_zone": "bottom_left_above_safe_zone",
       "forbidden_ui_margins_percent": {
         "top": 15,
