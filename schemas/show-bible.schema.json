@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Archive-09 Mystery Show Bible Manifest",
+  "universe_id": "ARCHIVE_09_MYSTERY",
+  "bible_version": "1.0.0",
+  "style_lock": {
+    "style_id": "STYLE_NOIR_2D_V1",
+    "name": "2D Graphic Novel / Dark Noir Comic",
+    "palette": {
+      "obsidian_black": "#0B0D12",
+      "slate_shadow": "#161B26",
+      "sprite_matte_bg": "#1E2430",
+      "archival_parchment": "#E8DFC8",
+      "tungsten_amber_rim": "#E59A3C",
+      "crimson_accent": "#C92A2A"
+    },
+    "prompt_wrapper": {
+      "prefix": "2D graphic novel dark noir comic book illustration, bold hand-inked black outlines, heavy Mike Mignola inspired cel-shaded chiaroscuro shadows, restricted nocturnal palette (#0B0D12 obsidian black, #161B26 slate shadow, #E8DFC8 archival parchment, #E59A3C warm tungsten amber rim lighting, #C92A2A subtle crimson accents),",
+      "suffix": ", subtle archival paper grain, moody forensic mystery atmosphere, crisp graphic silhouettes, high visual contrast",
+      "negative": "3D render, CGI, photorealistic, photo, anime sparkle, pastel neon, watercolor wash, soft blur, deformed hands, extra fingers, watermark, signature, garbled text, gibberish letters"
+    },
+    "cloud_api_targets": [
+      {
+        "tier": "free",
+        "provider": "Cloudflare Workers AI",
+        "model": "@cf/black-forest-labs/flux-1-schnell"
+      },
+      {
+        "tier": "free",
+        "provider": "Google AI Studio",
+        "model": "imagen-3-fast"
+      },
+      {
+        "tier": "low_cost",
+        "provider": "Fal.ai",
+        "model": "fal-ai/flux/schnell"
+      }
+    ]
+  },
+  "localization_profiles": {
+    "primary": {
+      "locale": "vi-VN",
+      "channel_brand": "Ho So So 09",
+      "subtitle_font": "Montserrat-Black",
+      "fallback_font": "Oswald-Bold",
+      "caption_chars_per_line": 24
+    },
+    "clone": {
+      "locale": "en-US",
+      "channel_brand": "Archive 09 Case Files",
+      "subtitle_font": "Montserrat-Black",
+      "fallback_font": "TheBoldFont",
+      "caption_chars_per_line": 22
+    }
+  },
+  "characters": [
+    {
+      "char_id": "CHAR_01_KHANG",
+      "display_names": {
+        "vi-VN": "Minh Khang",
+        "en-US": "Marcus Vance"
+      },
+      "role": "Lead Investigator",
+      "archetype": "Calm analytical narrator who opens and frames each case file",
+      "immutable_tokens": "East Asian male investigator late 20s, sharp calm eyes, neat short dark hair slightly tousled, thin dark wire-rim glasses, dark charcoal trench coat over matte black turtleneck collar, subtle brass lapel pin",
+      "wardrobe_lock": "Dark charcoal trench coat, matte black turtleneck, brass lapel pin, thin wire-rim glasses",
+      "reference_sheet": "assets/reference-sheets/char_01_khang_sheet.png",
+      "sprite_dir": "assets/sprites/char_01_khang",
+      "sprites": [
+        "char_01_khang_neutral_left.png",
+        "char_01_khang_analytical_left.png",
+        "char_01_khang_shocked_left.png",
+        "char_01_khang_skeptical_left.png",
+        "char_01_khang_warning_left.png",
+        "char_01_khang_smirk_left.png",
+        "char_01_khang_whisper_left.png",
+        "char_01_khang_pointing_left.png"
+      ],
+      "voice_lock": {
+        "vi-VN": {
+          "engine": "edge-tts",
+          "edge_tts_voice": "vi-VN-NamMinhNeural",
+          "rate": "-2%",
+          "pitch": "-4Hz",
+          "audio_filter": "highpass=f=80,acompressor=threshold=-18dB:ratio=3:attack=20:release=100,loudnorm=I=-15:TP=-1.0:LRA=7"
+        },
+        "en-US": {
+          "engine": "edge-tts",
+          "edge_tts_voice": "en-US-ChristopherNeural",
+          "rate": "+0%",
+          "pitch": "-2Hz",
+          "audio_filter": "highpass=f=80,acompressor=threshold=-18dB:ratio=3:attack=20:release=100,loudnorm=I=-15:TP=-1.0:LRA=7"
+        }
+      }
+    },
+    {
+      "char_id": "CHAR_02_LINH",
+      "display_names": {
+        "vi-VN": "Linh Chi",
+        "en-US": "Elena Lin"
+      },
+      "role": "Forensic Field Analyst",
+      "archetype": "Rapid-fire skeptic who spots timeline flaws and forensic contradictions",
+      "immutable_tokens": "East Asian female forensic researcher mid-20s, sharp observant eyes, dark shoulder-length bob haircut tucked behind one ear, deep crimson-burgundy structured blazer over archival cream shirt with sleeves rolled to forearms, lanyard badge",
+      "wardrobe_lock": "Deep crimson-burgundy blazer, archival cream rolled-sleeve shirt, dark lanyard badge",
+      "reference_sheet": "assets/reference-sheets/char_02_linh_sheet.png",
+      "sprite_dir": "assets/sprites/char_02_linh",
+      "sprites": [
+        "char_02_linh_neutral_left.png",
+        "char_02_linh_analytical_left.png",
+        "char_02_linh_shocked_left.png",
+        "char_02_linh_skeptical_left.png",
+        "char_02_linh_warning_left.png",
+        "char_02_linh_smirk_left.png",
+        "char_02_linh_whisper_left.png",
+        "char_02_linh_pointing_left.png"
+      ],
+      "voice_lock": {
+        "vi-VN": {
+          "engine": "edge-tts",
+          "edge_tts_voice": "vi-VN-HoaiMyNeural",
+          "rate": "+3%",
+          "pitch": "+0Hz",
+          "audio_filter": "highpass=f=90,acompressor=threshold=-18dB:ratio=3:attack=15:release=90,loudnorm=I=-15:TP=-1.0:LRA=7"
+        },
+        "en-US": {
+          "engine": "edge-tts",
+          "edge_tts_voice": "en-US-AriaNeural",
+          "rate": "+4%",
+          "pitch": "+0Hz",
+          "audio_filter": "highpass=f=90,acompressor=threshold=-18dB:ratio=3:attack=15:release=90,loudnorm=I=-15:TP=-1.0:LRA=7"
+        }
+      }
+    },
+    {
+      "char_id": "CHAR_03_ARCHIVIST",
+      "display_names": {
+        "vi-VN": "The Archivist",
+        "en-US": "The Archivist"
+      },
+      "role": "Shadowy Tape Keeper & Twist Narrator",
+      "archetype": "Cryptic elder insider delivering suppressed recordings and final act plot twists",
+      "immutable_tokens": "Weathered East Asian older man early 60s, silver-streaked hair, deep-set watchful eyes partially shadowed in noir chiaroscuro lighting, dark olive-charcoal knit cardigan over collared archival parchment shirt, vintage wristwatch",
+      "wardrobe_lock": "Dark olive-charcoal knit cardigan, collared parchment shirt, vintage wristwatch",
+      "reference_sheet": "assets/reference-sheets/char_03_archivist_sheet.png",
+      "sprite_dir": "assets/sprites/char_03_archivist",
+      "sprites": [
+        "char_03_archivist_neutral_left.png",
+        "char_03_archivist_analytical_left.png",
+        "char_03_archivist_shocked_left.png",
+        "char_03_archivist_skeptical_left.png",
+        "char_03_archivist_warning_left.png",
+        "char_03_archivist_smirk_left.png"
+      ],
+      "voice_lock": {
+        "vi-VN": {
+          "engine": "edge-tts",
+          "edge_tts_voice": "vi-VN-NamMinhNeural",
+          "rate": "-10%",
+          "pitch": "-12Hz",
+          "audio_filter": "highpass=f=320,lowpass=f=3400,acompressor=threshold=-20dB:ratio=4,loudnorm=I=-15:TP=-1.0:LRA=5"
+        },
+        "en-US": {
+          "engine": "edge-tts",
+          "edge_tts_voice": "en-US-GuyNeural",
+          "rate": "-8%",
+          "pitch": "-10Hz",
+          "audio_filter": "highpass=f=320,lowpass=f=3400,acompressor=threshold=-20dB:ratio=4,loudnorm=I=-15:TP=-1.0:LRA=5"
+        }
+      }
+    }
+  ],
+  "anchor_backgrounds": [
+    {
+      "bg_id": "BG_01_ARCHIVE_DESK",
+      "file": "assets/sprites/backgrounds/bg_01_archive_desk.png",
+      "description": "Late-night concrete archive desk with warm tungsten banker lamp, stacked manila folders, rotary phone, and rain-streaked industrial window"
+    },
+    {
+      "bg_id": "BG_02_EVIDENCE_WALL",
+      "file": "assets/sprites/backgrounds/bg_02_evidence_wall.png",
+      "description": "Dark corkboard evidence wall pinned with faded monochrome photographs, crimson string connections, and yellowed map clippings"
+    },
+    {
+      "bg_id": "BG_03_TAPE_VAULT",
+      "file": "assets/sprites/backgrounds/bg_03_tape_vault.png",
+      "description": "Subterranean steel shelving vault illuminated by a single amber overhead bulb with spinning magnetic reel-to-reel audio decks"
+    }
+  ],
+  "dual_format_specs": {
+    "long_form_16x9": {
+      "resolution": "1920x1080",
+      "fps": 30,
+      "duration_seconds": [360, 600],
+      "host_zone": "left_35_percent",
+      "evidence_zone": "right_65_percent",
+      "caption_margin_bottom_px": 72
+    },
+    "shorts_9x16": {
+      "resolution": "1080x1920",
+      "fps": 60,
+      "duration_seconds": [45, 58],
+      "evidence_zone": "top_60_percent",
+      "host_zone": "bottom_left_above_safe_zone",
+      "forbidden_ui_margins_percent": {
+        "top": 15,
+        "right": 18,
+        "bottom": 20
+      }
+    }
+  }
+}
