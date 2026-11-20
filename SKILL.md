@@ -75,7 +75,8 @@ description: >-
 | `CHAR_03_ARCHIVIST` | The Archivist | The Archivist | Twist Voice | `vi-VN-NamMinhNeural` (`-10%`, `-12Hz` + Radio EQ) / `GuyNeural` |
 
 ### Style Lock (`STYLE_MINIMAL_MASCOT_V1`) & Framing Contracts
-- **Mascot Visuals:** Thick `#0B0D12` marker outlines, flat `#FFFFFF` round heads, flat colored torsos (`#2B4C7E`, `#B83232`, `#3E4E3A`), stick arms, high-readability expressions (`neutral`, `thinking`, `shocked`, `excited`, `scared`, `smirk`).
+- **Mascot Visuals:** Thick `#0B0D12` marker outlines, flat `#FFFFFF` round heads, muted adult torsos (`#2B4C7E`, `#B83232`, `#3E4E3A`), stick arms, chest-up large scale.
+- **Dynamic Scene Brightness:** Keep **full natural brightness** on daylight, normal-life, or lively B-roll beats; reserve dark vignette/low-key grading strictly for suspense or Archivist twist beats.
 - **16:9 Long-Form (`1920x1080`, `30fps`, 6–10m):** Fullscreen Ken Burns photo/stock video background + mascot sprite anchored in bottom-right or bottom-left corner with subtle pop-in bounce.
 - **9:16 Shorts (`1080x1920`, `60fps`, 45–58s):** Fullscreen vertical stock/photo + mascot in bottom-left; keep Top 15%, Right 18%, and Bottom 20% UI zones clear.
 

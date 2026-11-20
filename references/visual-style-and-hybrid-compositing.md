@@ -34,15 +34,16 @@ Built for **CPU-only workstations** and **near-zero AI spend**: simple, high-rea
 ## 3. Dual-Format FFmpeg Production Recipes (CPU-Ready)
 
 ### Format A: YouTube Long-Form (`1920x1080`, `30fps`)
-Fullscreen real stock clip/photo with subtle dark vignette + expressive mascot sprite anchored bottom-right (`x=W-w-40, y=H-h`) + bold white/yellow Vietnamese subtitles.
+Fullscreen real stock clip/photo matched to scene mood (**keep full natural brightness for daylight/normal-life/food/travel beats; apply subtle `vignette=PI/5` ONLY on tense nighttime or twist beats**) + expressive mascot sprite anchored bottom-right (`x=W-w-40, y=H-h`) + bold white/yellow Vietnamese subtitles.
 
 ```bash
+# Add ",vignette=PI/5" inside [bg] filter ONLY for dark/tense scenes; omit on bright scenes
 ffmpeg -y \
   -stream_loop -1 -t 6.0 -i real_stock_broll_01.mp4 \
   -loop 1 -t 6.0 -i assets/sprites/char_01_khang/char_01_khang_shocked_left.png \
   -i voice_scene_01.mp3 \
   -filter_complex "\
-    [0:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,vignette=PI/5[bg];\
+    [0:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080[bg];\
     [1:v]scale=-1:640,format=rgba[host];\
     [bg][host]overlay=x=W-w-40:y=H-h:shortest=1,subtitles=captions_16x9.ass[vout]" \
   -map "[vout]" -map 2:a \
@@ -51,7 +52,7 @@ ffmpeg -y \
 ```
 
 ### Format B: YouTube Shorts (`1080x1920`, `60fps`)
-Fullscreen vertical stock/photo + mascot sprite tucked neatly in bottom-left (`x=20, y=1040`) clear of the bottom 20% UI bar (`y>1536`) and right 18% interaction buttons (`x>885`), paired with large kinetic `.ass` captions.
+Fullscreen vertical stock/photo (**full natural brightness on daylight scenes; optional vignette solely for suspense/Archivist twists**) + mascot sprite tucked neatly in bottom-left (`x=20, y=1040`) clear of the bottom 20% UI bar (`y>1536`) and right 18% interaction buttons (`x>885`), paired with large kinetic `.ass` captions.
 
 ```bash
 ffmpeg -y \
@@ -59,7 +60,7 @@ ffmpeg -y \
   -loop 1 -t 4.0 -i assets/sprites/char_01_khang/char_01_khang_excited_left.png \
   -i voice_short_01.mp3 \
   -filter_complex "\
-    [0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,vignette=PI/4[bg];\
+    [0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920[bg];\
     [1:v]scale=420:-1,format=rgba[host];\
     [bg][host]overlay=x=20:y=1040:shortest=1,ass=captions_9x16.ass[vout]" \
   -map "[vout]" -map 2:a \
